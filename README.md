@@ -1,11 +1,11 @@
 # Python Training
 
-My daily practice and progress while learning Python.
+---------------------------- Day 01 (12-Oct-2026) -------------------------
 
 ## Day 1 — Python Setup and Git
 
-**Date:** 12 October 2026  
-**Status:** Completed
+Date: 12 October 2026  
+Status: Completed
 
 ### Steps Completed
 
@@ -28,17 +28,15 @@ My daily practice and progress while learning Python.
 
 [View my Python Training Repository](https://github.com/chandra-code-design/PYTHON-training)
 
-
-
-  ----------------------------  day 02 (13-oct-2026)------------------------- 
-
+---------------------------- Day 02 (13-Oct-2026) -------------------------
 
 ## Day 2 — Python Basics
 
-Date:   13 October 2026  
+Date: 13 October 2026  
 Status: Completed
 
-## Topics Practised
+### Topics Practised
+
 - Strings and string methods
 - Numbers and arithmetic operations
 - Lists and adding items
@@ -47,35 +45,34 @@ Status: Completed
 - Dictionaries and key-value access
 - Basic practice using `len()` and `if` conditions
 
-**Python file:** `Day 2 -python Basics/day2.py`
+Python file: `Day 2 -python Basics/day2.py`
 
+---------------------------- Day 03 (14-Oct-2026) -------------------------
 
-----------------------------  day 03 (14-oct-2026)------------------------- 
+## Day 3 — Python Control Flow
 
-  
-  ## Day 3 — Python Control Flow
-
-**Date:** 14 October 2026  
-**Status:** Completed
+Date: 14 October 2026  
+Status: Completed
 
 ### Topics Practised
+
 - Conditions: `if`, `elif`, `else`
 - Loops: `for` and `while`
 - Functions and return values
 - List comprehensions
 - Student marks and result checking
 
-**Python file:** `Day3-python Control Flow/day3.py`
+Python file: `Day3-python Control Flow/day3.py`
 
+---------------------------- Day 04 (15-Oct-2026) -------------------------
 
-----------------------------  day 04 (15-oct-2026)------------------------- 
+## Day 4 — Python Modules, File Handling, and Exception Handling
 
-**## Day 4 — Python Modules, File Handling, and Exception Handling**
+Date: 15 October 2026  
+Status: Completed
 
-**Date:** 15 October 2026  
-**Status:** Completed
+### Topics Practised
 
-**### Topics Practised**
 - Modules: `math`, `json`, and `csv`
 - Square root calculation using `math.sqrt()`
 - File handling: writing and reading text files
@@ -84,23 +81,21 @@ Status: Completed
 - CSV file writing and reading
 - Handling invalid input and division by zero
 
-**Python file:** `Day 4 - Files and Exceptions/day4.py`
-
-
+Python file: `Day 4 - Files and Exceptions/day4.py`
 
 ---------------------------- Day 05 (16-Oct-2026) -------------------------
-
 
 ## Day 5 — Mini Project and Testing
 
 Date: 16 October 2026  
 Status: Completed
 
-## Project: Contact Manager
+### Project: Contact Manager
 
 Built a command-line Contact Manager using Python.
 
-## Features
+### Features
+
 - Add new contacts with a name and phone number
 - View saved contacts
 - Save and load contacts using JSON
@@ -108,7 +103,8 @@ Built a command-line Contact Manager using Python.
 - Handle missing or invalid JSON files
 - Display a menu and handle invalid menu choices
 
-## Topics Practised
+### Topics Practised
+
 - Python functions and loops
 - Lists and dictionaries
 - File handling and JSON
@@ -117,25 +113,28 @@ Built a command-line Contact Manager using Python.
 - Basic unit testing using `unittest`
 - Git commit and push workflow
 
-## Python Files
+### Python Files
+
 - `Day 5 - Mini Project/day5.py`
 - `Day 5 - Mini Project/test_day5.py`
 
-## Testing
+### Testing
+
 - Unit test: 1 test passed
 - Manually tested adding and viewing contacts
 - Verified contacts remain saved after restarting the program
 - Tested invalid phone-number input
 
-## Run the Application
+### Run the Application
 
 powershell
-             python "Day 5 - Mini Project/day5.py"
+               python "Day 5 - Mini Project/day5.py"
 
 
-## Run the Unit Tests
+### Run the Unit Tests
 
 powershell
-           python -m unittest discover -s "Day 5 - Mini Project" -p "test_*.py" -v
+            
+        python -m unittest discover -s "Day 5 - Mini Project" -p "test_*.py" -v
 
-
+`
