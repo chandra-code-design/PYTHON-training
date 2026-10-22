@@ -48,4 +48,26 @@ Status: Completed
 - Basic practice using `len()` and `if` conditions
 
 **Python file:** `Day 2 -python Basics/day2.py`
+
+
+----------------------------  day 03 (14-oct-2026)------------------------- 
+
   
+  ## Day 3 — Python Control Flow
+
+**Date:** 14 October 2026  
+**Status:** Completed
+
+### Topics Practised
+- Conditions: `if`, `elif`, `else`
+- Loops: `for` and `while`
+- Functions and return values
+- List comprehensions
+- Student marks and result checking
+
+**Python file:** `Day3-python Control Flow/day3.py`
+
+
+----------------------------  day 04 (15-oct-2026)------------------------- 
+
+
