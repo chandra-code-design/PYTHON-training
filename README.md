@@ -70,4 +70,18 @@ Status: Completed
 
 ----------------------------  day 04 (15-oct-2026)------------------------- 
 
+**## Day 4 — Python Modules, File Handling, and Exception Handling**
 
+**Date:** 15 October 2026  
+**Status:** Completed
+
+**### Topics Practised**
+- Modules: `math`, `json`, and `csv`
+- Square root calculation using `math.sqrt()`
+- File handling: writing and reading text files
+- Exception handling using `try` and `except`
+- JSON file writing and reading
+- CSV file writing and reading
+- Handling invalid input and division by zero
+
+**Python file:** `Day 4 - Files and Exceptions/day4.py`
