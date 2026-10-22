@@ -29,7 +29,23 @@ My daily practice and progress while learning Python.
 [View my Python Training Repository](https://github.com/chandra-code-design/PYTHON-training)
 
 
+
   ----------------------------  day 02 (13-oct-2026)------------------------- 
 
 
+## Day 2 — Python Basics
+
+Date:   13 October 2026  
+Status: Completed
+
+## Topics Practised
+- Strings and string methods
+- Numbers and arithmetic operations
+- Lists and adding items
+- Tuples and indexing
+- Sets and unique values
+- Dictionaries and key-value access
+- Basic practice using `len()` and `if` conditions
+
+**Python file:** `Day 2 -python Basics/day2.py`
   
