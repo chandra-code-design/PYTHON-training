@@ -85,3 +85,28 @@ Status: Completed
 - Handling invalid input and division by zero
 
 **Python file:** `Day 4 - Files and Exceptions/day4.py`
+
+
+---------------------------- Day 05 (16-Oct-2026) -------------------------
+
+## Day 5 — Mini Project and Tests
+
+**Date:** 16 October 2026  
+**Status:** Completed
+
+### Topics Practised
+- Created a Contact Manager using Python.
+- Functions to add and display contacts.
+- Lists and dictionaries to store contact details.
+- Saving contacts to a JSON file using `json.dump()`.
+- Loading contacts from a JSON file using `json.load()`.
+- Unit testing using Python's `unittest` module.
+- Tested contact name and phone number.
+- Test result: 1 test passed successfully.
+
+**Python files:** `Day 5 - Mini Project/day5.py`  
+**Test file:** `Day 5 - Mini Project/test_day5.py`  
+**Data file:** `contacts.json`
+
+
+
