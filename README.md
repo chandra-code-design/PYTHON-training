@@ -87,26 +87,55 @@ Status: Completed
 **Python file:** `Day 4 - Files and Exceptions/day4.py`
 
 
+
 ---------------------------- Day 05 (16-Oct-2026) -------------------------
 
-## Day 5 — Mini Project and Tests
 
-**Date:** 16 October 2026  
-**Status:** Completed
+## Day 5 — Mini Project and Testing
 
-### Topics Practised
-- Created a Contact Manager using Python.
-- Functions to add and display contacts.
-- Lists and dictionaries to store contact details.
-- Saving contacts to a JSON file using `json.dump()`.
-- Loading contacts from a JSON file using `json.load()`.
-- Unit testing using Python's `unittest` module.
-- Tested contact name and phone number.
-- Test result: 1 test passed successfully.
+Date: 16 October 2026  
+Status: Completed
 
-**Python files:** `Day 5 - Mini Project/day5.py`  
-**Test file:** `Day 5 - Mini Project/test_day5.py`  
-**Data file:** `contacts.json`
+## Project: Contact Manager
 
+Built a command-line Contact Manager using Python.
+
+## Features
+- Add new contacts with a name and phone number
+- View saved contacts
+- Save and load contacts using JSON
+- Validate contact names and phone numbers
+- Handle missing or invalid JSON files
+- Display a menu and handle invalid menu choices
+
+## Topics Practised
+- Python functions and loops
+- Lists and dictionaries
+- File handling and JSON
+- Exception handling
+- Input validation
+- Basic unit testing using `unittest`
+- Git commit and push workflow
+
+## Python Files
+- `Day 5 - Mini Project/day5.py`
+- `Day 5 - Mini Project/test_day5.py`
+
+## Testing
+- Unit test: 1 test passed
+- Manually tested adding and viewing contacts
+- Verified contacts remain saved after restarting the program
+- Tested invalid phone-number input
+
+## Run the Application
+
+powershell
+             python "Day 5 - Mini Project/day5.py"
+
+
+## Run the Unit Tests
+
+powershell
+           python -m unittest discover -s "Day 5 - Mini Project" -p "test_*.py" -v
 
 
