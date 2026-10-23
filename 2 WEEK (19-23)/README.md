@@ -1,6 +1,6 @@
+# Week 2 — Python Training (19–23 October 2026)
 
-
----------------------------- 2 WEEK (19 to 23 Oct) -------------------------
+---
 
 ## Day 1 — Setup and Environment Verification
 
@@ -8,7 +8,7 @@ Date: 19 October 2026
 Day: Monday  
 Status: Completed
 
-### Steps Completed
+## Steps Completed
 
 1. Checked Python version: `3.13.14`.
 2. Created the `.venv` virtual environment.
@@ -17,30 +17,28 @@ Status: Completed
 5. Verified `.venv` is ignored by Git.
 6. Checked Git version: `2.56.0.windows.2`.
 7. Reviewed `.gitignore` rules.
-8. Ran the Day 2 Python basics script successfully.
+8. Ran the Python basics script successfully.
 
-### Verification Commands
+## Verification Commands
 
-powershell:-
+powershell
+- python --version
+- git --version
+- .\.venv\Scripts\python.exe -m pip --version
+- .\.venv\Scripts\python.exe -c "import sys; print(sys.executable)"
+- .\.venv\Scripts\python.exe -c "print('Environment check: PASS')"
+- git check-ignore .venv
+- git status
 
-python --version
-git --version
-.\.venv\Scripts\python.exe -m pip --version
-.\.venv\Scripts\python.exe -c "import sys; print(sys.executable)"
-.\.venv\Scripts\python.exe -c "print('Environment check: PASS')"
-git check-ignore .venv
-git status
 
-
-### Result
+## Result
 
 - Python environment verified successfully.
 - Git and `.gitignore` checked.
 - Python basics script ran successfully.
 - Virtual environment works without PowerShell activation.
 
-
----------------------------- 2 WEEK (19 to 23 Oct) -------------------------
+---
 
 ## Day 2 — Python Modules and Data Modeling
 
@@ -48,32 +46,30 @@ Date: 20 October 2026
 Day: Tuesday  
 Status: Completed
 
-##  Steps Completed
+## Steps Completed
 
 1. Created `contact.py` as a separate Python module.
 2. Created the `Contact` class using `__init__()`.
 3. Stored contact information using `name`, `phone`, and `email` attributes.
 4. Imported the `Contact` class into `day2.py`.
 5. Created two contact objects: Chandra and Rahul.
-6. Implemented the `display()` method to display contact details.
-7. Implemented the `get_details()` method to return formatted contact information.
-8. Implemented the `update_phone()` method to update a contact's phone number.
+6. Implemented `display()` to display contact details.
+7. Implemented `get_details()` to return formatted contact information.
+8. Implemented `update_phone()` to update a contact's phone number.
 9. Added phone-number validation using `isdigit()` and `len()`.
-10. Tested a valid 10-digit phone number successfully.
-11. Tested an invalid phone number containing fewer than 10 digits.
-12. Tested an invalid phone number containing letters.
-13. Confirmed that invalid phone-number updates do not change the existing number.
+10. Tested a valid 10-digit phone number.
+11. Tested a phone number containing fewer than 10 digits.
+12. Tested a phone number containing letters.
+13. Confirmed invalid updates do not change the existing phone number.
 14. Ran `day2.py` successfully and verified the output.
 
-### Verification Commands
+## Verification Command
 
-powershell:-
-
-```powershell
+powershell
               .\.venv\Scripts\python.exe ".\2 WEEK (19-23)\day2.py"
 
 
-### Result
+## Result
 
 - Python module and `Contact` class created successfully.
 - Practised classes, objects, attributes, and methods.
@@ -84,6 +80,39 @@ powershell:-
 - Existing phone numbers remained unchanged after invalid updates.
 - Program executed successfully without errors.
 
+---
+
+## Day 3 — Exception Handling, Validation and JSON Persistence
+
+Date: 21 October 2026  
+Day: Wednesday  
+Status: Completed
+
+## Steps Completed
+
+1. Practised exception handling using `try` and `except`.
+2. Learned how to handle file-reading errors.
+3. Created and loaded contact data from a JSON file using `json.load()`.
+4. Added new contacts to a list of dictionaries.
+5. Saved updated contact data using `json.dump()` with readable formatting.
+6. Validated phone numbers to ensure they contain exactly 10 digits.
+7. Added basic email validation to check for an `@` symbol and a dot in the domain part.
+8. Prevented contacts with invalid phone numbers or email addresses from being saved.
+9. Handled missing files using `FileNotFoundError`.
+10. Handled invalid JSON using `json.JSONDecodeError`.
+11. Tested the program with valid and invalid input.
+
+## Verification Command
+
+powershell
+             .\.venv\Scripts\python.exe ".\Day 5 - Mini Project\Day 3-Exception Handling\day3(21).py"
 
 
+## Result
 
+- Practised exception handling and input validation.
+- Read and wrote contact records using JSON.
+- Added valid contacts to the existing JSON data.
+- Tested invalid phone numbers and email addresses.
+- Verified that invalid input was rejected.
+- Ran the program successfully.
