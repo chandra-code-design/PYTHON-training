@@ -152,3 +152,46 @@ powershell
 - Invalid phone-number updates were rejected without changing the existing phone number.
 - Automated testing completed successfully.
 
+
+---
+
+## Day 5 — Mini Project: Contact Manager
+
+Date: 23 October 2026  
+Day: Friday  
+Status: Completed
+
+## Steps Completed
+
+1. Created `day5(23).py` for the Week 2 mini-project.
+2. Reused the existing Contact Manager project structure.
+3. Implemented functionality to add new contacts.
+4. Implemented functionality to view saved contacts.
+5. Stored contact details in `contacts.json` using JSON.
+6. Loaded saved contacts when the program starts.
+7. Added validation to prevent empty contact names.
+8. Validated phone numbers to require exactly 10 digits.
+9. Added basic email validation.
+10. Handled missing or invalid JSON files.
+11. Handled errors when saving contacts.
+12. Created `test_day5.py` using Python's built-in `unittest` framework.
+13. Tested successful contact creation and invalid inputs.
+14. Tested save failures and empty contact lists.
+15. Ran all 8 automated tests successfully.
+
+## Verification Command
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s "2 WEEK (19-23)/Day5 -mini project(23)" -p "test_day5.py" -v
+```
+
+## Result
+
+- Contact Manager executed successfully.
+- Contacts were added and displayed correctly.
+- Contact details were saved to `contacts.json`.
+- Saved contacts remained available after restarting the program.
+- Invalid names, phone numbers, and email addresses were rejected.
+- Save failures were handled without leaving an invalid contact in the list.
+- All 8 unit tests passed.
+- Week 2 Day 5 mini-project testing completed successfully.
