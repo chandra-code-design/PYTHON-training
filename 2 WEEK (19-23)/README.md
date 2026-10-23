@@ -116,3 +116,39 @@ powershell
 - Tested invalid phone numbers and email addresses.
 - Verified that invalid input was rejected.
 - Ran the program successfully.
+
+
+---
+
+## Day 4 — Automated Testing with Pytest
+
+Date: 22 October 2026  
+Day: Thursday  
+Status: Completed
+
+## Steps Completed
+
+1. Installed Pytest in the `.venv` virtual environment.
+2. Created `test_contact.py` to test the `Contact` class.
+3. Tested contact creation and attributes.
+4. Tested the `get_details()` method.
+5. Tested the `display()` method.
+6. Tested valid phone-number updates.
+7. Tested invalid phone numbers, including numbers that are too short or too long.
+8. Tested phone numbers containing letters, spaces, special characters, and empty input.
+9. Ran all 14 automated tests successfully.
+
+## Verification Command
+
+powershell
+           .\.venv\Scripts\python.exe -m pytest "2 WEEK (19-23)/Day 4 - Pytest Testing/test_contact.py" -v
+
+## Result
+
+- Pytest executed successfully.
+- All 14 tests passed.
+- Contact creation, display, and detail formatting were verified.
+- Valid phone-number updates worked correctly.
+- Invalid phone-number updates were rejected without changing the existing phone number.
+- Automated testing completed successfully.
+
