@@ -7,7 +7,7 @@
     },
     {
         "book_id": 2,
-        "title": "Advanced Python",
+        "title": "Advanced Python Programming",
         "author": "David Smith",
         "is_available": true
     },

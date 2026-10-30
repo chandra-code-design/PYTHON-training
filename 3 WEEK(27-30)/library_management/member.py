@@ -1,42 +1,39 @@
 
-# Story 4: Library Management System
-# This file manages members in the library.
+"""Manage members in the library."""
 
 import json
 from pathlib import Path
+from typing import Any
 
-# Import storage functions
 from storage import load_data, save_data
-
-# Import validation functions
 from validator import validate_id, validate_text, validate_email
-
-# Import custom exceptions
 from exceptions import DuplicateIDError, MemberNotFoundError
 
-# Store the location of the original JSON file
 MEMBERS_FILE = Path(__file__).parent / "members.json"
-
-# Store the location of the new JSON file
 DATA_MEMBERS_FILE = "members.json"
 
 
 class Member:
     """Represent a member of the library."""
 
-    def __init__(self, member_id: int, name: str, email: str):
+    def __init__(
+        self, member_id: int, name: str, email: str
+    ) -> None:
         """Initialize member details."""
-        self.member_id = member_id
-        self.name = name
-        self.email = email
+        self.member_id = validate_id(str(member_id))
+        self.name = validate_text(name, "Name")
+        self.email = validate_email(email)
 
     def update_details(self, name: str, email: str) -> None:
         """Update the member's name and email."""
-        self.name = name
-        self.email = email
+        new_name = validate_text(name, "Name")
+        new_email = validate_email(email)
+
+        self.name = new_name
+        self.email = new_email
 
     def display_details(self) -> None:
-        """Display the member's information."""
+        """Display member information."""
         print(f"Member ID: {self.member_id}")
         print(f"Name: {self.name}")
         print(f"Email: {self.email}")
@@ -45,35 +42,42 @@ class Member:
 def load_members() -> list[Member]:
     """Load member records from JSON storage."""
 
-    data_folder = Path(__file__).parent / "data"
-    data_file = data_folder / DATA_MEMBERS_FILE
+    data_file = MEMBERS_FILE.parent / "data" / DATA_MEMBERS_FILE
 
-    if data_file.exists():
-        member_data = load_data(DATA_MEMBERS_FILE)
-
-    elif MEMBERS_FILE.exists():
+    if not data_file.exists() and MEMBERS_FILE.exists():
         try:
-            with open(MEMBERS_FILE, "r", encoding="utf-8") as file:
-                member_data = json.load(file)
+            with MEMBERS_FILE.open("r", encoding="utf-8") as file:
+                member_data: Any = json.load(file)
 
             save_data(DATA_MEMBERS_FILE, member_data)
 
-        except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError) as error:
+        except (OSError, json.JSONDecodeError, TypeError, ValueError) as error:
+            print(f"Error loading members: {error}")
+            return []
+    else:
+        try:
+            member_data = load_data(DATA_MEMBERS_FILE)
+
+        except (OSError, ValueError) as error:
             print(f"Error loading members: {error}")
             return []
 
-    else:
-        return []
-
     try:
+        if not isinstance(member_data, list):
+            raise ValueError("Member data must be a list.")
+
         loaded_members = []
 
         for data in member_data:
+            if not isinstance(data, dict):
+                raise ValueError("Invalid member record.")
+
             member = Member(
                 int(data["member_id"]),
                 data["name"],
-                data["email"]
+                data["email"],
             )
+
             loaded_members.append(member)
 
         return loaded_members
@@ -83,42 +87,49 @@ def load_members() -> list[Member]:
         return []
 
 
-# Create a list of members for the library
+# Load saved members when the module starts.
 members: list[Member] = load_members()
 
 
 def save_members() -> None:
-    """Save all member records to JSON storage."""
+    """Save all members to JSON storage."""
 
-    member_data = []
-
-    for member in members:
-        member_data.append({
+    member_data = [
+        {
             "member_id": member.member_id,
             "name": member.name,
-            "email": member.email
-        })
+            "email": member.email,
+        }
+        for member in members
+    ]
 
     save_data(DATA_MEMBERS_FILE, member_data)
 
 
 def add_member(member: Member) -> None:
-    """Add a new member if the ID is not already in use."""
+    """Add a member if the ID is not already used."""
 
-    for existing_member in members:
-        if existing_member.member_id == member.member_id:
-            raise DuplicateIDError(
-                f"Member ID {member.member_id} already exists."
-            )
+    if any(
+        existing.member_id == member.member_id
+        for existing in members
+    ):
+        raise DuplicateIDError(
+            f"Member ID {member.member_id} already exists."
+        )
 
     members.append(member)
-    save_members()
+
+    try:
+        save_members()
+    except (OSError, ValueError):
+        members.remove(member)
+        raise
 
     print(f"Member '{member.name}' added successfully.")
 
 
 def search_member(member_id: int) -> None:
-    """Search for and display a member by ID."""
+    """Find and display a member by ID."""
 
     for member in members:
         if member.member_id == member_id:
@@ -136,7 +147,12 @@ def delete_member(member_id: int) -> None:
     for member in members:
         if member.member_id == member_id:
             members.remove(member)
-            save_members()
+
+            try:
+                save_members()
+            except (OSError, ValueError):
+                members.append(member)
+                raise
 
             print(f"Member {member_id} deleted successfully.")
             return
@@ -146,13 +162,24 @@ def delete_member(member_id: int) -> None:
     )
 
 
-def update_member(member_id: int, name: str, email: str) -> None:
+def update_member(
+    member_id: int, name: str, email: str
+) -> None:
     """Update an existing member's details."""
 
     for member in members:
         if member.member_id == member_id:
+            old_name = member.name
+            old_email = member.email
+
             member.update_details(name, email)
-            save_members()
+
+            try:
+                save_members()
+            except (OSError, ValueError):
+                member.name = old_name
+                member.email = old_email
+                raise
 
             print("Member details updated successfully.")
             return
@@ -190,17 +217,24 @@ def manage_members() -> None:
 
         if choice == "1":
             try:
-                member_id = validate_id(input("Enter member ID: "))
-                name = validate_text(input("Enter member name: "), "Name")
-                email = validate_email(input("Enter member email: "))
+                member_id = validate_id(
+                    input("Enter member ID: ")
+                )
+                name = validate_text(
+                    input("Enter member name: "), "Name"
+                )
+                email = validate_email(
+                    input("Enter member email: ")
+                )
 
                 add_member(Member(member_id, name, email))
 
-            except DuplicateIDError as error:
-                print(f"Duplicate ID error: {error}")
-
-            except ValueError as error:
-                print(f"Invalid input: {error}")
+            except (
+                ValueError,
+                DuplicateIDError,
+                OSError,
+            ) as error:
+                print(f"Error: {error}")
 
         elif choice == "2":
             try:
@@ -209,11 +243,8 @@ def manage_members() -> None:
                 )
                 search_member(member_id)
 
-            except MemberNotFoundError as error:
-                print(f"Member error: {error}")
-
-            except ValueError as error:
-                print(f"Invalid input: {error}")
+            except (ValueError, MemberNotFoundError) as error:
+                print(f"Error: {error}")
 
         elif choice == "3":
             try:
@@ -222,11 +253,12 @@ def manage_members() -> None:
                 )
                 delete_member(member_id)
 
-            except MemberNotFoundError as error:
-                print(f"Member error: {error}")
-
-            except ValueError as error:
-                print(f"Invalid input: {error}")
+            except (
+                ValueError,
+                MemberNotFoundError,
+                OSError,
+            ) as error:
+                print(f"Error: {error}")
 
         elif choice == "4":
             list_members()
@@ -245,11 +277,12 @@ def manage_members() -> None:
 
                 update_member(member_id, name, email)
 
-            except MemberNotFoundError as error:
-                print(f"Member error: {error}")
-
-            except ValueError as error:
-                print(f"Invalid input: {error}")
+            except (
+                ValueError,
+                MemberNotFoundError,
+                OSError,
+            ) as error:
+                print(f"Error: {error}")
 
         elif choice == "6":
             print("Returning to the main menu.")

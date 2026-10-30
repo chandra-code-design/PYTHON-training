@@ -22,5 +22,13 @@
         "issue_date": "2026-10-30",
         "due_date": "2026-11-13",
         "return_date": "2026-10-30"
+    },
+    {
+        "issue_id": 4,
+        "book_id": 2,
+        "member_id": 1,
+        "issue_date": "2026-10-30",
+        "due_date": "2026-11-13",
+        "return_date": "2026-10-30"
     }
 ]

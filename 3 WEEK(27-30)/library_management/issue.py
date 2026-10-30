@@ -1,6 +1,5 @@
 
-# Story 4: Library Management System
-# This file manages issuing and returning books.
+"""Manage issuing and returning books in the library."""
 
 import json
 from pathlib import Path
@@ -11,19 +10,16 @@ from book import books, save_books, Book
 from member import members, Member
 from storage import load_data, save_data
 from validator import validate_id
-
 from exceptions import (
     BookNotFoundError,
     MemberNotFoundError,
     BookNotAvailableError,
-    LibraryError
+    LibraryError,
 )
 
-# File locations
 ISSUES_FILE = Path(__file__).parent / "issues.json"
 DATA_ISSUES_FILE = "issues.json"
 
-# Borrowing and fine settings
 LOAN_PERIOD_DAYS = 14
 FINE_PER_DAY = 5
 
@@ -40,23 +36,30 @@ class Issue:
         due_date: str,
         return_date: str = "",
         book: Optional[Book] = None,
-        member: Optional[Member] = None
-    ):
+        member: Optional[Member] = None,
+    ) -> None:
         """Initialize issue details and related objects."""
 
-        self.issue_id = issue_id
-        self.book_id = book_id
-        self.member_id = member_id
+        self.issue_id = validate_id(str(issue_id))
+        self.book_id = validate_id(str(book_id))
+        self.member_id = validate_id(str(member_id))
+
+        # Check that the dates use the correct format.
+        date.fromisoformat(issue_date)
+        date.fromisoformat(due_date)
+
+        if return_date:
+            date.fromisoformat(return_date)
+
         self.issue_date = issue_date
         self.due_date = due_date
         self.return_date = return_date
 
-        # References to the related Book and Member objects
         self.book = book
         self.member = member
 
     def display_details(self) -> None:
-        """Display the issue details."""
+        """Display issue information."""
 
         print(f"Issue ID: {self.issue_id}")
         print(f"Book ID: {self.book_id}")
@@ -97,38 +100,39 @@ def find_member(member_id: int) -> Member:
 def load_issues() -> list[Issue]:
     """Load issue records from JSON storage."""
 
-    data_folder = Path(__file__).parent / "data"
-    data_file = data_folder / DATA_ISSUES_FILE
+    data_file = ISSUES_FILE.parent / "data" / DATA_ISSUES_FILE
 
-    if data_file.exists():
-        issue_data = load_data(DATA_ISSUES_FILE)
-
-    elif ISSUES_FILE.exists():
+    if not data_file.exists() and ISSUES_FILE.exists():
         try:
-            with open(ISSUES_FILE, "r", encoding="utf-8") as file:
+            with ISSUES_FILE.open("r", encoding="utf-8") as file:
                 issue_data = json.load(file)
 
             save_data(DATA_ISSUES_FILE, issue_data)
 
-        except (
-            OSError,
-            json.JSONDecodeError,
-            KeyError,
-            TypeError,
-            ValueError
-        ) as error:
+        except (OSError, json.JSONDecodeError, TypeError, ValueError) as error:
             print(f"Error loading issues: {error}")
             return []
 
     else:
-        return []
+        try:
+            issue_data = load_data(DATA_ISSUES_FILE)
+
+        except (OSError, ValueError) as error:
+            print(f"Error loading issues: {error}")
+            return []
 
     try:
+        if not isinstance(issue_data, list):
+            raise ValueError("Issue data must be a list.")
+
         loaded_issues = []
 
         for data in issue_data:
-            book_id = int(data["book_id"])
-            member_id = int(data["member_id"])
+            if not isinstance(data, dict):
+                raise ValueError("Invalid issue record.")
+
+            book_id = validate_id(str(data["book_id"]))
+            member_id = validate_id(str(data["member_id"]))
 
             issue = Issue(
                 issue_id=int(data["issue_id"]),
@@ -138,7 +142,7 @@ def load_issues() -> list[Issue]:
                 due_date=data["due_date"],
                 return_date=data.get("return_date", ""),
                 book=find_book(book_id),
-                member=find_member(member_id)
+                member=find_member(member_id),
             )
 
             loaded_issues.append(issue)
@@ -149,30 +153,30 @@ def load_issues() -> list[Issue]:
         KeyError,
         TypeError,
         ValueError,
-        LibraryError
+        LibraryError,
     ) as error:
         print(f"Error loading issues: {error}")
         return []
 
 
-# Load saved issue records
+# Load saved issue records when the module starts.
 issues: list[Issue] = load_issues()
 
 
 def save_issues() -> None:
-    """Save issue records to JSON storage."""
+    """Save all issue records to JSON storage."""
 
-    issue_data = []
-
-    for issue in issues:
-        issue_data.append({
+    issue_data = [
+        {
             "issue_id": issue.issue_id,
             "book_id": issue.book_id,
             "member_id": issue.member_id,
             "issue_date": issue.issue_date,
             "due_date": issue.due_date,
-            "return_date": issue.return_date
-        })
+            "return_date": issue.return_date,
+        }
+        for issue in issues
+    ]
 
     save_data(DATA_ISSUES_FILE, issue_data)
 
@@ -188,17 +192,14 @@ def issue_book(book_id: int, member_id: int) -> None:
             f"Book '{book.title}' is already issued."
         )
 
-    # Generate the next issue ID
     issue_id = max(
         (issue.issue_id for issue in issues),
-        default=0
+        default=0,
     ) + 1
 
-    # Calculate issue and due dates
     issue_date = date.today()
     due_date = issue_date + timedelta(days=LOAN_PERIOD_DAYS)
 
-    # Create an Issue object with Book and Member references
     new_issue = Issue(
         issue_id=issue_id,
         book_id=book_id,
@@ -206,17 +207,28 @@ def issue_book(book_id: int, member_id: int) -> None:
         issue_date=issue_date.isoformat(),
         due_date=due_date.isoformat(),
         book=book,
-        member=member
+        member=member,
     )
 
     issues.append(new_issue)
-
-    # Update book availability
     book.update_availability(False)
 
-    # Save updated information
-    save_issues()
-    save_books()
+    try:
+        save_books()
+        save_issues()
+
+    except (OSError, ValueError):
+        issues.remove(new_issue)
+        book.update_availability(True)
+
+        # Try to restore the saved records.
+        try:
+            save_books()
+            save_issues()
+        except (OSError, ValueError):
+            pass
+
+        raise
 
     print(f"Book '{book.title}' issued to {member.name}.")
     print(f"Due date: {due_date.isoformat()}")
@@ -225,16 +237,16 @@ def issue_book(book_id: int, member_id: int) -> None:
 def calculate_fine(due_date: str, return_date: str = "") -> int:
     """Calculate the fine for a late book return."""
 
+    due = date.fromisoformat(due_date)
+
     if return_date:
         actual_return_date = date.fromisoformat(return_date)
     else:
         actual_return_date = date.today()
 
-    due = date.fromisoformat(due_date)
-
     late_days = max(
         (actual_return_date - due).days,
-        0
+        0,
     )
 
     return late_days * FINE_PER_DAY
@@ -244,25 +256,34 @@ def return_book(book_id: int) -> None:
     """Return an issued book and calculate its fine."""
 
     for issue in issues:
-
         if issue.book_id == book_id and not issue.return_date:
 
             book = find_book(book_id)
+            return_date = date.today().isoformat()
 
-            # Record the return date
-            issue.return_date = date.today().isoformat()
-
-            # Update book availability
+            issue.return_date = return_date
             book.update_availability(True)
 
-            # Save updated information
-            save_books()
-            save_issues()
+            try:
+                save_books()
+                save_issues()
 
-            # Calculate and display fine
+            except (OSError, ValueError):
+                issue.return_date = ""
+                book.update_availability(False)
+
+                # Try to restore the saved records.
+                try:
+                    save_books()
+                    save_issues()
+                except (OSError, ValueError):
+                    pass
+
+                raise
+
             fine = calculate_fine(
                 issue.due_date,
-                issue.return_date
+                issue.return_date,
             )
 
             print(f"Book '{book.title}' returned successfully.")
@@ -289,7 +310,7 @@ def list_issues() -> None:
 
         fine = calculate_fine(
             issue.due_date,
-            issue.return_date
+            issue.return_date,
         )
 
         print(f"Fine: ₹{fine}")
@@ -299,7 +320,6 @@ def manage_issues() -> None:
     """Display the issue and return management menu."""
 
     while True:
-
         print("\n--- ISSUE OR RETURN BOOKS ---")
         print("1. Issue Book")
         print("2. Return Book")
@@ -309,32 +329,26 @@ def manage_issues() -> None:
         choice = input("Enter your choice (1-4): ").strip()
 
         if choice == "1":
-
             try:
                 book_id = validate_id(
                     input("Enter book ID: ")
                 )
-
                 member_id = validate_id(
                     input("Enter member ID: ")
                 )
 
                 issue_book(book_id, member_id)
 
-            except BookNotFoundError as error:
-                print(f"Book error: {error}")
-
-            except MemberNotFoundError as error:
-                print(f"Member error: {error}")
-
-            except BookNotAvailableError as error:
-                print(f"Availability error: {error}")
-
-            except ValueError as error:
-                print(f"Invalid input: {error}")
+            except (
+                BookNotFoundError,
+                MemberNotFoundError,
+                BookNotAvailableError,
+                ValueError,
+                OSError,
+            ) as error:
+                print(f"Issue error: {error}")
 
         elif choice == "2":
-
             try:
                 book_id = validate_id(
                     input("Enter book ID to return: ")
@@ -342,11 +356,8 @@ def manage_issues() -> None:
 
                 return_book(book_id)
 
-            except LibraryError as error:
+            except (LibraryError, ValueError, OSError) as error:
                 print(f"Return error: {error}")
-
-            except ValueError as error:
-                print(f"Invalid input: {error}")
 
         elif choice == "3":
             list_issues()
@@ -356,9 +367,7 @@ def manage_issues() -> None:
             break
 
         else:
-            print(
-                "Invalid choice. Please enter a number from 1 to 4."
-            )
+            print("Invalid choice. Please enter a number from 1 to 4.")
 
 
 if __name__ == "__main__":
