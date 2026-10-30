@@ -1,0 +1,32 @@
+[
+    {
+        "book_id": 1,
+        "title": "Python Basics",
+        "author": "John Smith",
+        "is_available": true
+    },
+    {
+        "book_id": 2,
+        "title": "Advanced Python",
+        "author": "David Smith",
+        "is_available": true
+    },
+    {
+        "book_id": 3,
+        "title": "Learning OOP",
+        "author": "Mary Jones",
+        "is_available": true
+    },
+    {
+        "book_id": 4,
+        "title": "Python Projects",
+        "author": "Alice Brown",
+        "is_available": true
+    },
+    {
+        "book_id": 5,
+        "title": "Python Practice",
+        "author": "Chadra",
+        "is_available": true
+    }
+]

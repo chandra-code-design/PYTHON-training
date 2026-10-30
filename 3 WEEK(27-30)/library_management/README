@@ -1,0 +1,99 @@
+# Library Management System
+### Python Mini Project — Story 4
+
+## 1. Introduction
+
+The Library Management System is a Python project developed to make basic library activities easier. It allows users to manage books and members, issue and return books, calculate late fines, and view reports through a simple terminal menu.
+
+## 2. Project Objectives
+
+- Manage books and their availability.
+- Register, update, search, and delete members.
+- Issue and return books.
+- Calculate fines for late returns.
+- Generate library reports.
+- Store data using JSON files.
+- Practice Python classes, validation, and exception handling.
+
+## 3. Main Features
+
+- **Book Management:** Add, search, update, and delete books.
+- **Member Management:** Register, search, update, and delete members.
+- **Issue and Return:** Track borrowed books, due dates, and fines.
+- **Reports:** View available books, borrowed books, top borrowers, and fine details.
+
+## 4. Technologies Used
+
+- Python
+- JSON
+- VS Code
+- PowerShell
+- Python virtual environment
+
+## 5. Project Structure
+
+```text
+library_management/
+├── app.py
+├── book.py
+├── member.py
+├── issue.py
+├── reports.py
+├── storage.py
+├── exceptions.py
+├── validator.py
+├── README.md
+├── data/
+│   ├── books.json
+│   ├── members.json
+│   └── issues.json
+└── .venv/
+```
+
+Each Python file handles a specific part of the application, making the code easier to understand and maintain.
+
+## 6. How to Run
+
+1. Open the project folder in VS Code.
+2. Activate the virtual environment in PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+3. Run the application:
+
+```powershell
+python app.py
+```
+
+4. Choose an option from the terminal menu and follow the instructions.
+
+## 7. Data Storage and Fine Calculation
+
+The application uses JSON files to save book, member, and issue records. This allows the data to remain available after the program closes.
+
+The loan period is **14 days**, and the fine for a late return is **₹5 per day**.
+
+## 8. Testing
+
+I tested the main features through the VS Code terminal, including book and member management, issuing and returning books, JSON storage, input validation, exception handling, fine calculation, and reports.
+
+## 9. Module Responsibilities
+
+Each module has a specific responsibility to keep the project organized and easy to maintain.
+
+- `app.py` – Runs the main menu and connects the different modules.
+- `book.py` – Manages books, including adding, searching, updating, deleting, and checking availability.
+- `member.py` – Handles member registration, searching, updating, displaying, and deleting member records.
+- `issue.py` – Manages book issuing and returning, records issue and due dates, and calculates late fines.
+- `reports.py` – Generates reports for available books, borrowed books, top borrowers, and fines.
+- `storage.py` – Loads and saves application data using JSON files.
+- `exceptions.py` – Defines custom exception classes for handling library-related errors.
+- `validator.py` – Validates user input, including IDs, text fields, and email addresses.
+- `data/` – Stores book, member, and issue records in JSON format.
+- `README.md` – Explains the project, its features, structure, and instructions for running it.
+
+## 10. Conclusion
+
+This project helped me improve my Python skills and understand how classes, functions, JSON files, and separate modules work together. In the future, I would like to add automated tests, a graphical interface, and database support.

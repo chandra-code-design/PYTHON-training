@@ -1,0 +1,17 @@
+[
+    {
+        "member_id": 1,
+        "name": "Chandra",
+        "email": "chandra@example.com"
+    },
+    {
+        "member_id": 2,
+        "name": "Rahul",
+        "email": "rahul@example.com"
+    },
+    {
+        "member_id": 3,
+        "name": "Arun",
+        "email": "arun@example.com"
+    }
+]
